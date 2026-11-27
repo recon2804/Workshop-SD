@@ -18,148 +18,153 @@
                 Autoservis Pro <span>Praha</span>
             </p>
         </div>
-        <hr>
     </header>
 
-    <section class="sidebar-section">
+    <aside class="sidebar-section">
         Přehled
         <ul>
             <li>Zakázky</li>
             <li>Vozidla</li>
             <li>Zákaznící</li>
         </ul>
-    </section>
+    </aside>
 
-    <section class="dashboard-section">
-        <div class="section-heading">
-            <h3>Servisní zakázky</h3>
-            <button class="primary-button"> + Nová zakázka</button>
-        </div>
+        <main class="main-content">
 
-        <div class="dashboard-overall">
-            <article class="dashboard-card">
-                <div class="dashboard-card-content">
-                    <p class="dashboard-card-heading">Celkem</p>
-                    <p class="dashboard-card-result">24</p>
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h3>Servisní zakázky</h3>
+                <button class="primary-button" id="new-order"> + Nová zakázka</button>
+            </div>
+
+            <div class="cards-grid">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-content">
+                        <p class="dashboard-card-heading">Celkem</p>
+                        <p class="dashboard-card-result" id="overall-orders"></p>
+                    </div>
+                    
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-content">
+                        <p class="dashboard-card-heading">Čeká na opravu</p>
+                        <p class="dashboard-card-result" id="waiting-orders"></p>
+                    </div>
+                    
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-content">
+                        <p class="dashboard-card-heading">V opravě</p>
+                        <p class="dashboard-card-result" id="inprogress-orders"></p>
+                    </div>
+                    
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-content">
+                        <p class="dashboard-card-heading">Dokončeno</p>
+                        <p class="dashboard-card-result" id="finished-orders"></p>
+                    </div>
+                </article>
+            </div>
+
+        </section>
+
+        <section class="workshop-database">
+
+            <div class="filters-section">
+
+                <div class="search-engine">
+
+                    <form action="">
+                        <input class="search-engine-input" type="text" placeholder="Hledat zakázku...">
+                    </form>
+
                 </div>
-                
-            </article>
 
-            <article class="dashboard-card">
-                <div class="dashboard-card-content">
-                    <p class="dashboard-card-heading">Čeká na opravu</p>
-                    <p class="dashboard-card-result">8</p>
+                <div>
+                    <label for="state"></label>
+                        <select class="filter-selector" id="state" name="state">
+                            <option value="vsechny_stavy">Všechny stavy</option>
+                            <option value="v_oprave">V opravě</option>
+                            <option value="ceka">Čeká</option>
+                            <option value="hotovo">Hotovo</option>
+                            </option>
+                        </select>
                 </div>
-                
-            </article>
-
-            <article class="dashboard-card">
-                <div class="dashboard-card-content">
-                    <p class="dashboard-card-heading">V opravě</p>
-                    <p class="dashboard-card-result">11</p>
-                </div>
-                
-            </article>
-
-            <article class="dashboard-card">
-                <div class="dashboard-card-content">
-                    <p class="dashboard-card-heading">Dokončeno</p>
-                    <p class="dashboard-card-result">5</p>
-                </div>
-            </article>
-        </div>
-
-    </section>
-
-    <section class="workshop-database">
-
-        <div class="filters-section">
-
-            <div class="search-engine">
-
-                <form action="">
-                    <input class="search-engine-input" type="text" placeholder="Hledat zakázku...">
-                </form>
 
             </div>
 
-            <div>
-                <label for="state"></label>
-                    <select class="filter-selector" id="state" name="state">
-                        <option value="vsechny_stavy">Všechny stavy</option>
-                        <option value="v_oprave">V opravě</option>
-                        <option value="ceka">Čeká</option>
-                        <option value="hotovo">Hotovo</option>
-                        </option>
-                    </select>
+            <div class="result-table">
+                <div class="table">
+                    <table class="table-orders">
+                        <thead>
+                            <td>ID</td>
+                            <td>Vozidlo</td>
+                            <td>Stav</td>
+                            <td>Akce</td>
+                        </thead>
+                        <tr>
+                            <td>
+                                #1042
+                            </td>
+                            <td>
+                                Škoda Octavia
+                            </td>
+                            <td class="order-status">
+                                V opravě
+                            </td>
+                            <td>
+                                <button class="order-option">...</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                #1041
+                            </td>
+                            <td>
+                                Audi A6
+                            </td>
+                            <td class="order-status">
+                                Čeká
+                            </td>
+                            <td class="order-option">
+                                <button class="order-option">...</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                #1040
+                            </td>
+                            <td>
+                                Ford Transit
+                            </td>
+                            <td class="order-status">
+                                Hotovo
+                            </td>
+                            <td class="order-option">
+                                <button class="order-option">...</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <p>1-5 z <span>24</span></p>
+                    <button> < </button>
+                    <button>></button>
+                    
+                </div>
+
             </div>
+        </section>
+    </main>
 
-        </div>
-
-        <div class="result-table">
-            <div class="table">
-                <table class="table-orders">
-                    <thead>
-                        <td>ID</td>
-                        <td>Vozidlo</td>
-                        <td>Stav</td>
-                        <td>Akce</td>
-                    </thead>
-                    <tr>
-                        <td>
-                            #1042
-                        </td>
-                        <td>
-                            Škoda Octavia
-                        </td>
-                        <td class="order-status">
-                            V opravě
-                        </td>
-                        <td class="order-option">
-                            ...
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            #1041
-                        </td>
-                        <td>
-                            Audi A6
-                        </td>
-                        <td class="order-status">
-                            Čeká
-                        </td>
-                        <td class="order-option">
-                            ...
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            #1040
-                        </td>
-                        <td>
-                            Ford Transit
-                        </td>
-                        <td class="order-status">
-                            Hotovo
-                        </td>
-                        <td class="order-option">
-                            ...
-                        </td>
-                    </tr>
-                </table>
-            </div>
-
-            <div class="pagination">
-                <p>1-5 z <span>24</span></p>
-                <button> < </button>
-                <button>></button>
-                
-            </div>
-
-        </div>
-    </section>
+    <script src="javascript/script.js"></script>
+    <script src="javascript/data.js"></script>
 </body>
 </html>
