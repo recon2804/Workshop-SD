@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div>
+    <header class="headline-info">
+        <div class="hedline-logo">
             <img src="#" alt="">
             <h3>ServiceDesk</h3>
         </div>
 
-        <div>
+        <div class="headline-company">
             <p>
                 Autoservis Pro <span>Praha</span>
             </p>
@@ -21,6 +22,7 @@
     </header>
 
     <section class="sidebar-section">
+        Přehled
         <ul>
             <li>Zakázky</li>
             <li>Vozidla</li>
@@ -29,30 +31,41 @@
     </section>
 
     <section class="dashboard-section">
-        <div>
+        <div class="section-heading">
             <h3>Servisní zakázky</h3>
-            <button> Nová zakázka</button>
+            <button class="primary-button"> + Nová zakázka</button>
         </div>
 
         <div class="dashboard-overall">
             <article class="dashboard-card">
-                <p>Celkem</p>
-                <p>24</p>
+                <div class="dashboard-card-content">
+                    <p class="dashboard-card-heading">Celkem</p>
+                    <p class="dashboard-card-result">24</p>
+                </div>
+                
             </article>
 
             <article class="dashboard-card">
-                <p>Čeká na opravu</p>
-                <p>8</p>
+                <div class="dashboard-card-content">
+                    <p class="dashboard-card-heading">Čeká na opravu</p>
+                    <p class="dashboard-card-result">8</p>
+                </div>
+                
             </article>
 
             <article class="dashboard-card">
-                <p>V opravě</p>
-                <p>11</p>
+                <div class="dashboard-card-content">
+                    <p class="dashboard-card-heading">V opravě</p>
+                    <p class="dashboard-card-result">11</p>
+                </div>
+                
             </article>
 
             <article class="dashboard-card">
-                <p>Dokončeno</p>
-                <p>5</p>
+                <div class="dashboard-card-content">
+                    <p class="dashboard-card-heading">Dokončeno</p>
+                    <p class="dashboard-card-result">5</p>
+                </div>
             </article>
         </div>
 
@@ -60,19 +73,19 @@
 
     <section class="workshop-database">
 
-        <div class="filter-section">
+        <div class="filters-section">
 
             <div class="search-engine">
 
                 <form action="">
-                    <input type="text" placeholder="Hledat zakázku...">
+                    <input class="search-engine-input" type="text" placeholder="Hledat zakázku...">
                 </form>
 
             </div>
 
             <div>
                 <label for="state"></label>
-                    <select id="state" name="state">
+                    <select class="filter-selector" id="state" name="state">
                         <option value="vsechny_stavy">Všechny stavy</option>
                         <option value="v_oprave">V opravě</option>
                         <option value="ceka">Čeká</option>
@@ -85,10 +98,55 @@
 
         <div class="result-table">
             <div class="table">
-                <table>
+                <table class="table-orders">
+                    <thead>
+                        <td>ID</td>
+                        <td>Vozidlo</td>
+                        <td>Stav</td>
+                        <td>Akce</td>
+                    </thead>
                     <tr>
                         <td>
-                            
+                            #1042
+                        </td>
+                        <td>
+                            Škoda Octavia
+                        </td>
+                        <td class="order-status">
+                            V opravě
+                        </td>
+                        <td class="order-option">
+                            ...
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            #1041
+                        </td>
+                        <td>
+                            Audi A6
+                        </td>
+                        <td class="order-status">
+                            Čeká
+                        </td>
+                        <td class="order-option">
+                            ...
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            #1040
+                        </td>
+                        <td>
+                            Ford Transit
+                        </td>
+                        <td class="order-status">
+                            Hotovo
+                        </td>
+                        <td class="order-option">
+                            ...
                         </td>
                     </tr>
                 </table>
@@ -96,6 +154,8 @@
 
             <div class="pagination">
                 <p>1-5 z <span>24</span></p>
+                <button> < </button>
+                <button>></button>
                 
             </div>
 

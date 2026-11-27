@@ -1,0 +1,182 @@
+:root {
+    --color-background: #101c30;
+    --color-background-mutted: #1e293b;
+    --color-text: #fff;
+    --color-text-muted:#ffffff98;
+    --color-action-button: #2563eb;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* Headline section */
+
+.headline-info{
+    display: block;
+}
+
+.hedline-logo{
+    display: inline-flex;
+    
+}
+
+.headline-company{
+    position: absolute;
+    right: 10px;
+    top: 8px;
+}
+
+/* Sidebar section */
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 8px;
+    border: 2px solid red;
+}
+
+.sidebar-section ul li {
+    list-style: none;
+    padding: 4px 0px;
+}
+
+
+/* Dashboard section */
+
+.section-heading{
+    display: flex;
+    width:100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.primary-button {
+    background-color: var(--color-action-button);
+    color: var(--color-text);
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.primary-button:hover {
+    background-color: #698ddb ;
+    cursor: pointer;
+}
+
+.dashboard-overall {
+    display: flex;
+    flex-direction: row;
+    width:100%;
+    justify-content: flex-start;
+    align-items: start;
+}
+
+.dashboard-card {
+    background-color: var(--color-background-mutted);
+    padding: 4px;
+    margin: 4px;
+    width: 200px;
+    border-radius: 16px;
+}
+
+.dashboard-card-content {
+    padding: 4px;
+}
+
+.dashboard-card-heading {
+    font-size: 18px;
+    color: var(--color-text-muted);
+}
+
+.dashboard-card-result {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.workshop-database{
+    display: block;
+    width:100%;
+}
+
+/* Database section */
+
+.filters-section {
+    display: flex;
+    flex-direction: row;
+    width:100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Seacrh engine */
+
+.search-engine-input {
+    background-color: var(--color-background-mutted);
+    color: var(--color-text-muted);
+    padding: 8px;
+    font-size: 18px;
+    outline: none;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 8px;
+    width:100%;
+    margin: 16px 0px;
+}
+
+/* Filter selector */
+
+.filter-selector {
+    background-color: var(--color-background-mutted);
+    color: var(--color-text);
+    padding: 8px;
+    font-size: 18px;
+    outline: none;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 8px;
+    margin: 16px 0px;
+    width:100%;
+}
+
+/* Result section */
+.result-table {
+    background-color: var(--color-background-mutted);
+}
+
+.table-orders {
+    border-radius: 8px;
+    width: 100%;
+    padding: 4px;
+}
+
+.table-orders thead{
+    color: var(--color-text-muted);
+    line-height: 28px;
+}
+
+.table-orders td {
+    border-bottom: 1px solid var(--color-text-muted);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.pagination button{
+    background-color: transparent;
+    color: var(--color-text-muted);
+    border: none;
+}
+
+.pagination button:hover {
+    cursor: pointer;
+    color: var(--color-text);
+}
