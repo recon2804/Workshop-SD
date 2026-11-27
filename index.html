@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div>
+            <img src="#" alt="">
+            <h3>ServiceDesk</h3>
+        </div>
+
+        <div>
+            <p>
+                Autoservis Pro <span>Praha</span>
+            </p>
+        </div>
+        <hr>
+    </header>
+
+    <section class="sidebar-section">
+        <ul>
+            <li>Zakázky</li>
+            <li>Vozidla</li>
+            <li>Zákaznící</li>
+        </ul>
+    </section>
+
+    <section class="dashboard-section">
+        <div>
+            <h3>Servisní zakázky</h3>
+            <button> Nová zakázka</button>
+        </div>
+
+        <div class="dashboard-overall">
+            <article class="dashboard-card">
+                <p>Celkem</p>
+                <p>24</p>
+            </article>
+
+            <article class="dashboard-card">
+                <p>Čeká na opravu</p>
+                <p>8</p>
+            </article>
+
+            <article class="dashboard-card">
+                <p>V opravě</p>
+                <p>11</p>
+            </article>
+
+            <article class="dashboard-card">
+                <p>Dokončeno</p>
+                <p>5</p>
+            </article>
+        </div>
+
+    </section>
+
+    <section class="workshop-database">
+
+        <div class="filter-section">
+
+            <div class="search-engine">
+
+                <form action="">
+                    <input type="text" placeholder="Hledat zakázku...">
+                </form>
+
+            </div>
+
+            <div>
+                <label for="state"></label>
+                    <select id="state" name="state">
+                        <option value="vsechny_stavy">Všechny stavy</option>
+                        <option value="v_oprave">V opravě</option>
+                        <option value="ceka">Čeká</option>
+                        <option value="hotovo">Hotovo</option>
+                        </option>
+                    </select>
+            </div>
+
+        </div>
+
+        <div class="result-table">
+            <div class="table">
+                <table>
+                    <tr>
+                        <td>
+                            
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <p>1-5 z <span>24</span></p>
+                
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>
