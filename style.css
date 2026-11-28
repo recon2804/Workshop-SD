@@ -43,6 +43,25 @@ body {
     padding: 20px;
 }
 
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.navigation-link {
+    padding: 8px;
+    font-size: 18px;
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+.is-active {
+    background-color: #244570;
+    padding: 12px;
+    border-radius: 16px;
+}
+
 /* Dashboard section */
 
 .section-heading{
@@ -71,7 +90,7 @@ body {
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 8px;
 }
 
 .dashboard-card {
@@ -179,3 +198,23 @@ body {
     cursor: pointer;
     color: var(--color-text);
 }
+
+.modal {
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    margin: auto; 
+}
+
+.modal-contnet {
+    padding: 16px;
+}
+
+.modal::backdrop {
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+}
+

@@ -2,10 +2,11 @@
 //==================//
 //  DOM elements
 //==================//
+const sidebarLinks = document.querySelectorAll(".navigation-link")
+const newOrderButton = document.querySelector("#new-order")
+
 const searchInput = document.querySelector(".search-engine-input")
 const selectorState = document.querySelector(".filter-selector")
-
-const newOrderButton = document.querySelector("#new-order")
 
 const editOrderButton = document.querySelector(".order-option")
 
@@ -14,6 +15,11 @@ const waitingOrders = document.getElementById("waiting-orders")
 const inProgressOrders = document.getElementById("inprogress-orders")
 const finishedOrders = document.getElementById("finished-orders")
 
+const tableOrders = document.querySelector(".table")
+
+const modal = document.getElementById('myModal');
+const openBtn = document.getElementById('openModal')
+const closeBtn = document.getElementById("closeModal")
 
 //==================//
 //  Data
@@ -122,6 +128,20 @@ const orderData = [
 ]
 
 //==================//
+//  Active link sidebar
+//==================//
+sidebarLinks.forEach( (oneLink) => {
+    oneLink.addEventListener("click", event => {
+        sidebarLinks.forEach( (oneLink) => {
+            oneLink.classList.remove("is-active")
+        })
+
+        oneLink.classList.add("is-active")
+})
+    
+}) 
+
+//==================//
 //  Card data
 //==================//
 overallOrders.textContent = orderData.length
@@ -154,9 +174,25 @@ selectorState.addEventListener("input", event => {
 
     const selectedOrders = orderData.filter(oneData => oneData.repair_status === selectedStatus)
 
-    return selectedOrders
+    //return selectedOrders
+
+    const newTable = document.createElement("p")
+    newTable.textContent = `data: ${orderData}`
+
+    tableOrders.appendChild(newTable)
 })
 
 //==================//
 //  Databse
 //==================//
+
+//==================//
+//  Form
+//==================//
+newOrderButton.addEventListener("click", () => {
+   modal.showModal()
+})
+
+closeBtn.addEventListener("click", () => {
+    modal.close()
+})
