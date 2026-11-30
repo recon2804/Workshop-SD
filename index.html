@@ -115,58 +115,15 @@
 
             <div class="result-table">
                 <div class="table">
-                    <!-- <table class="table-orders">
+                    <table class="table-orders">
                         <thead>
                             <td>ID</td>
                             <td>Vozidlo</td>
                             <td>Stav</td>
                             <td>Akce</td>
                         </thead>
-                        <tr>
-                            <td>
-                                #1042
-                            </td>
-                            <td>
-                                Škoda Octavia
-                            </td>
-                            <td class="order-status">
-                                V opravě
-                            </td>
-                            <td>
-                                <button class="order-option">...</button>
-                            </td>
+                         <tr id="data-table">
                         </tr>
-
-                        <tr>
-                            <td>
-                                #1041
-                            </td>
-                            <td>
-                                Audi A6
-                            </td>
-                            <td class="order-status">
-                                Čeká
-                            </td>
-                            <td class="order-option">
-                                <button class="order-option">...</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                #1040
-                            </td>
-                            <td>
-                                Ford Transit
-                            </td>
-                            <td class="order-status">
-                                Hotovo
-                            </td>
-                            <td class="order-option">
-                                <button class="order-option">...</button>
-                            </td>
-                        </tr>
-                    </table> -->
                 </div>
 
                 <div class="pagination">
@@ -199,8 +156,30 @@
                     <input type="text" placeholder="Interní poznámky" name="orderNotes"> <br>
                     <input type="submit" value="Odeslat" class="primary-button">
                 </form>
-                <button id="closeModal" >X</button>
+                <button id="closeModal" class="close-modal">X</button>
             </div>
+        </dialog>
+
+        <dialog id="edit-order" class="modal-edit">
+            <h2>Upravit zakázku</h2>
+            <button>
+                Změnit stav
+            </button>
+
+            <button>
+                Změnit údaje
+            </button>
+
+            <button>
+                Smazat zakázku
+            </button>
+
+            <button>
+                Posunout zakázku
+            </button>
+
+            <button id="close-modal-edit" class="close-modal" >X</button>
+
         </dialog>
     </main>
 

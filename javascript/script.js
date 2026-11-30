@@ -8,8 +8,6 @@ const newOrderButton = document.querySelector("#new-order")
 const searchInput = document.querySelector(".search-engine-input")
 const selectorState = document.querySelector(".filter-selector")
 
-const editOrderButton = document.querySelector(".order-option")
-
 const overallOrders = document.getElementById("overall-orders")
 const waitingOrders = document.getElementById("waiting-orders")
 const inProgressOrders = document.getElementById("inprogress-orders")
@@ -21,112 +19,8 @@ const modal = document.getElementById('new-order-modal');
 const openBtn = document.getElementById('openModal')
 const closeBtn = document.getElementById("closeModal")
 
-
-//==================//
-//  Data
-//==================//
-const orderData = [
-    {
-        id: "#1042",
-        car: "Škoda Octavia",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1041",
-        car: "Audi A6",
-        repair_status: "Čeká",
-    },
-    {
-        id: "#1040",
-        car: "Ford Transit",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#1039",
-        car: "Nissan Murano",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1038",
-        car: "VW Golf",
-        repair_status: "Hotovo",
-    },
-        {
-        id: "#1037",
-        car: "Adui TT",
-        repair_status: "Čeká",
-    },
-    {
-        id: "#1036",
-        car: "VW Polo",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#10435",
-        car: "Škoda Rapid",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#1034",
-        car: "Škoda Octavia",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1033",
-        car: "Škoda Fabia",
-        repair_status: "Čeká",
-    },
-    {
-        id: "#1042",
-        car: "Škoda Octavia",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1041",
-        car: "Audi A6",
-        repair_status: "Čeká",
-    },
-    {
-        id: "#1040",
-        car: "Ford Transit",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#1039",
-        car: "Nissan Murano",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1038",
-        car: "VW Golf",
-        repair_status: "Hotovo",
-    },
-        {
-        id: "#1037",
-        car: "Adui TT",
-        repair_status: "Čeká",
-    },
-    {
-        id: "#1036",
-        car: "VW Polo",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#10435",
-        car: "Škoda Rapid",
-        repair_status: "Hotovo",
-    },
-    {
-        id: "#1034",
-        car: "Škoda Octavia",
-        repair_status: "V opravě",
-    },
-    {
-        id: "#1033",
-        car: "Škoda Fabia",
-        repair_status: "Čeká",
-    }
-]
+const modalEdit = document.getElementById(`edit-order`)
+const closeModalEdit = document.getElementById(`close-modal-edit`)
 
 //==================//
 //  Active link sidebar
@@ -141,47 +35,6 @@ sidebarLinks.forEach( (oneLink) => {
 })
     
 }) 
-
-//==================//
-//  Card data
-//==================//
-overallOrders.textContent = orderData.length
-waitingOrders.textContent = orderData.filter(data => data.repair_status === "Čeká").length
-inProgressOrders.textContent = orderData.filter(data => data.repair_status === "V opravě").length
-finishedOrders.textContent = orderData.filter(data => data.repair_status === "Hotovo").length
-
-
-//==================//
-//  Filter
-//==================//
-
-searchInput.addEventListener("input", event=> {
-    event.preventDefault
-
-    const searchedPrompt = event.target.value
-
-    const filteredOrders = orderData.filter(oneData => oneData.id.includes(searchedPrompt) || oneData.car.includes(searchedPrompt))
-
-    return filteredOrders 
-})
-
-
-//==================//
-//  Selector
-//==================//
-
-selectorState.addEventListener("input", event => {
-    const selectedStatus = selectorState.options[selectorState.options.selectedIndex].textContent
-
-    const selectedOrders = orderData.filter(oneData => oneData.repair_status === selectedStatus)
-
-    //return selectedOrders
-
-    const newTable = document.createElement("p")
-    newTable.textContent = `data: ${orderData}`
-
-    tableOrders.appendChild(newTable)
-})
 
 //==================//
 //  Databse
@@ -212,7 +65,7 @@ newOrderForm.addEventListener("submit", event => {
         customerName: event.target.elements.customerName.value,
         carDetails: event.target.elements.carDetails.value,
         registerPlate: event.target.elements.registerPlate.value,
-        VIN: event.target.elements.VIN.value,
+        VIN: event.target.elements.vin.value,
         malfunctionDetail: event.target.elements.malfunctionDetail.value,
         orderDate: event.target.elements.orderDate.value,
         finishedDate: event.target.elements.finishedDate.value,
@@ -229,3 +82,67 @@ newOrderForm.addEventListener("submit", event => {
 
 })
 
+let orderBacklog = localStorage.getItem("ordersData")
+
+let orderBacklogJSON = JSON.parse(orderBacklog)
+
+orderBacklogJSON.forEach( (oneRecord) => {
+    let tableRow = document.createElement("tr")
+
+    tableRow.innerHTML = `
+    <td> 1235 </td>
+    <td> ${oneRecord.carDetails} </td>
+    <td> ${oneRecord.orderState} </td>
+    <td><button class="edit-button">...</button>
+    `
+
+    document.querySelector(".table-orders").appendChild(tableRow)
+})
+
+
+const editOrderButton = document.querySelectorAll(".edit-button")
+
+editOrderButton.forEach( (editButton) => {
+    editButton.addEventListener("click", () => {
+    modalEdit.showModal()
+})
+})
+
+closeModalEdit.addEventListener("click", () => {
+    modalEdit.close()
+})
+
+//==================//
+//  Card data
+//==================//
+overallOrders.textContent = orderDataArray.length
+waitingOrders.textContent = orderDataArray.filter(data => data.orderState === "Čeká").length
+inProgressOrders.textContent = orderDataArray.filter(data => data.orderState === "V opravě").length
+finishedOrders.textContent = orderDataArray.filter(data => data.orderState === "Hotovo").length
+
+//==================//
+//  Filter
+//==================//
+
+searchInput.addEventListener("input", event=> {
+    event.preventDefault
+
+    const searchedPrompt = event.target.value
+
+    const filteredOrders = orderDataArray.filter(oneData => /*oneData.id.includes(searchedPrompt) ||*/ oneData.carDetails.includes(searchedPrompt))
+
+    return filteredOrders
+})
+
+
+//==================//
+//  Selector
+//==================//
+
+selectorState.addEventListener("input", () => {
+    const selectedStatus = selectorState.options[selectorState.options.selectedIndex].textContent
+
+    const selectedOrders = orderDataArray.filter(oneData => oneData.orderState === selectedStatus)
+
+    return selectedOrders
+})
