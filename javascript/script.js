@@ -13,6 +13,9 @@ const waitingOrders = document.getElementById("waiting-orders")
 const inProgressOrders = document.getElementById("inprogress-orders")
 const finishedOrders = document.getElementById("finished-orders")
 
+const tableOrders = document.querySelector(".table-orders")
+const dataTable = document.getElementById("data-table")
+
 const newOrderForm = document.getElementById("new-order-form")
 
 const modal = document.getElementById('new-order-modal');
@@ -36,9 +39,6 @@ sidebarLinks.forEach( (oneLink) => {
     
 }) 
 
-//==================//
-//  Databse
-//==================//
 
 //==================//
 //  Form
@@ -50,6 +50,10 @@ newOrderButton.addEventListener("click", () => {
 closeBtn.addEventListener("click", () => {
     modal.close()
 })
+
+//==================//
+//  Databse
+//==================//
 
 if(localStorage.getItem("ordersData") === null) {
     var orderDataArray = []
@@ -74,7 +78,7 @@ newOrderForm.addEventListener("submit", event => {
         orderNotes: event.target.elements.orderNotes.value
         })
 
-    orderDataArrayLS = JSON.stringify(orderDataArray)
+    let orderDataArrayLS = JSON.stringify(orderDataArray)
 
     localStorage.setItem("ordersData", orderDataArrayLS)
 
@@ -82,23 +86,66 @@ newOrderForm.addEventListener("submit", event => {
 
 })
 
-let orderBacklog = localStorage.getItem("ordersData")
+    let orderBacklog = localStorage.getItem("ordersData")
 
-let orderBacklogJSON = JSON.parse(orderBacklog)
+    let orderBacklogJSON = JSON.parse(orderBacklog)
 
-orderBacklogJSON.forEach( (oneRecord) => {
-    let tableRow = document.createElement("tr")
+    orderBacklogJSON.forEach( (oneRecord) => {
 
-    tableRow.innerHTML = `
-    <td> 1235 </td>
-    <td> ${oneRecord.carDetails} </td>
-    <td> ${oneRecord.orderState} </td>
-    <td><button class="edit-button">...</button>
-    `
+        let tableRow = document.createElement("tr")
 
-    document.querySelector(".table-orders").appendChild(tableRow)
+        tableRow.innerHTML = `
+        <td> 1235 </td>
+        <td> ${oneRecord.carDetails} </td>
+        <td> ${oneRecord.orderState} </td>
+        <td><button class="edit-button">...</button>
+        `
+
+        tableOrders.appendChild(tableRow)
+    })
+
+
+
+//==================//
+//  Filter
+//==================//
+
+searchInput.addEventListener("input", event => {
+
+    const searchedPrompt = event.target.value
+
+    const filteredOrders = orderDataArray.filter(oneOrder => {
+        oneOrder.carDetails
+        .toLowerCase()
+        .includes(searchedPrompt.trim().toLowerCase());
+
+    const selectedStatus = selectorState 
+    .options[selectorState.options.selectedIndex]
+    .textContent === oneOrder.orderState
+    ? true
+    : oneOrder.orderState === selectedStatus
+
+    return filteredOrders && selectedStatus;
+    })  
+
 })
 
+
+//==================//
+//  Selector
+//==================//
+
+/*selectorState.addEventListener("input", () => {
+    const selectedStatus = selectorState.options[selectorState.options.selectedIndex].textContent
+
+    const selectedOrders = orderDataArray.filter(oneData => oneData.orderState === selectedStatus)
+
+    return selectedOrders
+})*/
+
+//==================//
+//  Edit orders
+//==================//
 
 const editOrderButton = document.querySelectorAll(".edit-button")
 
@@ -119,30 +166,3 @@ overallOrders.textContent = orderDataArray.length
 waitingOrders.textContent = orderDataArray.filter(data => data.orderState === "Čeká").length
 inProgressOrders.textContent = orderDataArray.filter(data => data.orderState === "V opravě").length
 finishedOrders.textContent = orderDataArray.filter(data => data.orderState === "Hotovo").length
-
-//==================//
-//  Filter
-//==================//
-
-searchInput.addEventListener("input", event=> {
-    event.preventDefault
-
-    const searchedPrompt = event.target.value
-
-    const filteredOrders = orderDataArray.filter(oneData => /*oneData.id.includes(searchedPrompt) ||*/ oneData.carDetails.includes(searchedPrompt))
-
-    return filteredOrders
-})
-
-
-//==================//
-//  Selector
-//==================//
-
-selectorState.addEventListener("input", () => {
-    const selectedStatus = selectorState.options[selectorState.options.selectedIndex].textContent
-
-    const selectedOrders = orderDataArray.filter(oneData => oneData.orderState === selectedStatus)
-
-    return selectedOrders
-})
