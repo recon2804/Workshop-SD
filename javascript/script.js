@@ -15,11 +15,12 @@ const waitingOrders = document.getElementById("waiting-orders")
 const inProgressOrders = document.getElementById("inprogress-orders")
 const finishedOrders = document.getElementById("finished-orders")
 
-const tableOrders = document.querySelector(".table")
+const newOrderForm = document.getElementById("new-order-form")
 
-const modal = document.getElementById('myModal');
+const modal = document.getElementById('new-order-modal');
 const openBtn = document.getElementById('openModal')
 const closeBtn = document.getElementById("closeModal")
+
 
 //==================//
 //  Data
@@ -196,3 +197,35 @@ newOrderButton.addEventListener("click", () => {
 closeBtn.addEventListener("click", () => {
     modal.close()
 })
+
+if(localStorage.getItem("ordersData") === null) {
+    var orderDataArray = []
+} else {
+    orderDataArray = JSON.parse(localStorage.getItem("ordersData"))
+}
+
+newOrderForm.addEventListener("submit", event => {
+    event.preventDefault()
+
+    orderDataArray.push(
+        {
+        customerName: event.target.elements.customerName.value,
+        carDetails: event.target.elements.carDetails.value,
+        registerPlate: event.target.elements.registerPlate.value,
+        VIN: event.target.elements.VIN.value,
+        malfunctionDetail: event.target.elements.malfunctionDetail.value,
+        orderDate: event.target.elements.orderDate.value,
+        finishedDate: event.target.elements.finishedDate.value,
+        orderPrice: event.target.elements.orderPrice.value,
+        orderState: event.target.elements.orderState.value,
+        orderNotes: event.target.elements.orderNotes.value
+        })
+
+    orderDataArrayLS = JSON.stringify(orderDataArray)
+
+    localStorage.setItem("ordersData", orderDataArrayLS)
+
+    newOrderForm.reset()
+
+})
+

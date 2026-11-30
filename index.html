@@ -179,21 +179,25 @@
             </div>
         </section>
 
-        <dialog id="myModal" class="modal">
-            <div class="modal-content">
+        <dialog id="new-order-modal" class="modal-form">
+            <div class="modal-form-content">
                 <h2>Nová zakázka </h2>
-                <form action="">
-                    <input type="text" placeholder="Jméno zákazníka" mandatory="tru">
-                    <input type="text" placeholder="Značka a model vozidla">
-                    <input type="text" placeholder="Registrační značka">
-                    <input type="text" placeholder="VIN">
-                    <input type="text" placeholder="Popis závady">
-                    <input type="date" placeholder="Datum přijetí">
-                    <input type="date" placeholder="Předpokládané datum dokončení">
-                    <input type="number" name="" id="" placeholder="Předpokládaná cena">
-                    <input type="text" placeholder="Stav zakázky">
-                    <input type="text" placeholder="Interní poznámky">
-                    <input type="button" value="Odeslat">
+                <form id="new-order-form">
+                    <input type="text" placeholder="Jméno zákazníka" name="customerName" required>
+                    <input type="text" placeholder="Značka a model vozidla" name="carDetails" required>
+                    <input type="text" placeholder="Registrační značka" name="registerPlate" required>
+                    <input type="text" placeholder="VIN" name="vin">
+                    <input type="text" placeholder="Popis závady" name="malfunctionDetail" required>
+                    <input type="date" placeholder="Datum přijetí" name="orderDate" required>
+                    <input type="date" placeholder="Předpokládané datum dokončení" name="finishedDate">
+                    <input type="number" placeholder="Předpokládaná cena" name="orderPrice">
+                    <select name="orderState" id="" required>
+                        <option value="V opravě">V opravě</option>
+                        <option value="Čeká">Čeká</option>
+                        <option value="Hotovo">Hotovo</option>
+                    </select>
+                    <input type="text" placeholder="Interní poznámky" name="orderNotes"> <br>
+                    <input type="submit" value="Odeslat" class="primary-button">
                 </form>
                 <button id="closeModal" >X</button>
             </div>

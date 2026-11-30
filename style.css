@@ -199,18 +199,65 @@ body {
     color: var(--color-text);
 }
 
-.modal {
+.modal-form {
     border: none;
     border-radius: 10px;
     padding: 0;
-    max-width: 450px;
+    max-width:450px;
     width: 90%;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     margin: auto; 
+    background-color: #244570;
 }
 
-.modal-contnet {
+.modal-form-content {
     padding: 16px;
+}
+
+.modal-form-content h2 {
+    font-size: 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.modal-form-content input {
+    padding: 8px;
+    margin: 8px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.modal-form-content input[type="date"] {
+    width: 169px;
+    height: 15px;
+}
+
+.modal-form-content select {
+    padding: 8px;
+    margin: 8px;
+    border-radius: 8px;
+    outline: none;
+    width: 189px;
+    height: 35px;
+}
+
+.modal-form-content input[type="submit"] {
+    display: flex;
+    flex-direction: column;
+    margin: 10px auto;
+}
+
+#closeModal{
+    background-color: red;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px;
+    font-weight: 700;
+    border-radius: 4px;
 }
 
 .modal::backdrop {
