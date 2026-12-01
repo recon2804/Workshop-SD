@@ -102,11 +102,11 @@
 
                 <div>
                     <label for="state"></label>
-                        <select class="filter-selector" id="state" name="state">
-                            <option value="vsechny_stavy">Všechny stavy</option>
-                            <option value="v_oprave">V opravě</option>
-                            <option value="ceka">Čeká</option>
-                            <option value="hotovo">Hotovo</option>
+                        <select class="filter-selector" id="selectorState" name="state">
+                            <option value="all">Všechny stavy</option>
+                            <option value="inprogress">V opravě</option>
+                            <option value="waiting">Čeká</option>
+                            <option value="done">Hotovo</option>
                             </option>
                         </select>
                 </div>
@@ -149,9 +149,9 @@
                     <input type="date" placeholder="Předpokládané datum dokončení" name="finishedDate">
                     <input type="number" placeholder="Předpokládaná cena" name="orderPrice">
                     <select name="orderState" id="" required>
-                        <option value="V opravě">V opravě</option>
-                        <option value="Čeká">Čeká</option>
-                        <option value="Hotovo">Hotovo</option>
+                        <option value="inprogress">V opravě</option>
+                        <option value="waiting">Čeká</option>
+                        <option value="done">Hotovo</option>
                     </select>
                     <input type="text" placeholder="Interní poznámky" name="orderNotes"> <br>
                     <input type="submit" value="Odeslat" class="primary-button">

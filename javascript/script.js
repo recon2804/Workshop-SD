@@ -86,62 +86,55 @@ newOrderForm.addEventListener("submit", event => {
 
 })
 
-    let orderBacklog = localStorage.getItem("ordersData")
 
-    let orderBacklogJSON = JSON.parse(orderBacklog)
+//==================//
+//  Filter
+//==================//
+const orderBacklog = localStorage.getItem("ordersData")
+const orderBacklogJSON = JSON.parse(orderBacklog) || []
 
-    orderBacklogJSON.forEach( (oneRecord) => {
+const renderOrders = ( (ordersToRender) => {
+    tableOrders.innerHTML = "";
 
-        let tableRow = document.createElement("tr")
+
+    if (ordersToRender.length === 0) {
+        tableOrders.innerHTML = `<tr> Žádné objednávky neodpovídají zadání. </tr>`
+        
+        return
+    }
+
+    ordersToRender.forEach( (oneOrder) => {
+        const tableRow = document.createElement("tr")
 
         tableRow.innerHTML = `
         <td> 1235 </td>
-        <td> ${oneRecord.carDetails} </td>
-        <td> ${oneRecord.orderState} </td>
+        <td> ${oneOrder.carDetails} </td>
+        <td> ${oneOrder.orderState} </td>
         <td><button class="edit-button">...</button>
         `
 
         tableOrders.appendChild(tableRow)
     })
-
-
-
-//==================//
-//  Filter
-//==================//
-
-searchInput.addEventListener("input", event => {
-
-    const searchedPrompt = event.target.value
-
-    const filteredOrders = orderDataArray.filter(oneOrder => {
-        oneOrder.carDetails
-        .toLowerCase()
-        .includes(searchedPrompt.trim().toLowerCase());
-
-    const selectedStatus = selectorState 
-    .options[selectorState.options.selectedIndex]
-    .textContent === oneOrder.orderState
-    ? true
-    : oneOrder.orderState === selectedStatus
-
-    return filteredOrders && selectedStatus;
-    })  
-
 })
 
+const filterOrders = () => {
+    const searchedPrompt = searchInput.value.trim().toLowerCase()
+    const selectedStatus = selectorState.value;
 
-//==================//
-//  Selector
-//==================//
+    const finalOrders = orderDataArray.filter( (oneOrder) => {
+        const textMatch = oneOrder.carDetails.toLowerCase().includes(searchedPrompt);
+        const statusMatch = selectedStatus === "all"|| oneOrder.state === selectedStatus
 
-/*selectorState.addEventListener("input", () => {
-    const selectedStatus = selectorState.options[selectorState.options.selectedIndex].textContent
+        return textMatch && statusMatch
+    })
 
-    const selectedOrders = orderDataArray.filter(oneData => oneData.orderState === selectedStatus)
+    renderOrders(finalOrders)
+}
 
-    return selectedOrders
-})*/
+searchInput.addEventListener("input", filterOrders)
+selectorState.addEventListener("change", filterOrders)
+
+renderOrders(orderDataArray)
 
 //==================//
 //  Edit orders
